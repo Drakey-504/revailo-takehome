@@ -37,13 +37,17 @@ def test_render_is_stable_for_the_same_page():
     assert render.render_page(job, 4).data == render.render_page(job, 4).data
 
 
-def test_receipts_are_unique_per_invocation():
-    """Two deliveries of the same page must not collide in the results
-    table, otherwise the second delivery is silently dropped."""
+def test_receipts_identify_the_page_not_the_attempt():
+    """Two deliveries of the same page must get the same receipt, so the
+    second is dropped instead of being counted again.
+    
+    Changed: the old test checked the receipts were different, which is
+    the double-counting bug."""
     job = build_job("w-4", 10)
     a = _ctx(job, 5, attempt=1, rid="aaa").receipt
     b = _ctx(job, 5, attempt=2, rid="bbb").receipt
-    assert a != b
+    assert a == b                                # same page gives same receipt
+    assert a != _ctx(job, 6).receipt             # different page gives different receipt
     assert len(a) == 24
 
 
