@@ -1,5 +1,16 @@
+# Python
 __pycache__/
 *.pyc
 .pytest_cache/
 .venv/
 *.db
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+cloud/build/
+cloud/proof-run.log
+
