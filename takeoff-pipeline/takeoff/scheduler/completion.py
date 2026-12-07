@@ -12,7 +12,8 @@ from ..storage import repo_jobs
 
 
 def is_settled(row):
-    return row["pages_done"] == row["total_pages"]
+    # Every page ends either done or failed, so both count towards the total.
+    return row["pages_done"] + row["pages_failed"] == row["total_pages"]
 
 
 def wait_for_settle(db, job_id, timeout_s, poll_s):
