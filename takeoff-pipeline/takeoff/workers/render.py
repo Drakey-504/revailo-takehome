@@ -17,7 +17,8 @@ from ..core.errors import RenderError
 from ..core.models import PageImage
 
 CORRUPT_EVERY = 97
-SHEETS_PER_SERIES = 100
+# Sheets in a series are numbered 01 to 99, so a series only holds 99 sheets.
+SHEETS_PER_SERIES = 99
 
 
 def render_page(job, page_no):
@@ -37,6 +38,10 @@ def sheet_label(page_no):
 
     The series letter advances every SHEETS_PER_SERIES sheets and the number
     is the sheet's position within its series.
+
+    Each letter covers 99 sheets, numbered 01 to 99:
+    pages 1-99 are A-01 to A-99, pages 100-198 are B-01 to B-99, etc.
     """
-    series = chr(ord("A") + page_no // SHEETS_PER_SERIES)
-    return "{}-{:02d}".format(series, page_no % (SHEETS_PER_SERIES - 1))
+    index = page_no - 1  # count from 0 so the division is correct
+    series = chr(ord("A") + index // SHEETS_PER_SERIES)
+    return "{}-{:02d}".format(series, index % SHEETS_PER_SERIES + 1)
